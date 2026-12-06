@@ -5,7 +5,7 @@ enum DetectionMode { auto, device, server }
 class AiConfig {
   AiConfig._();
 
-  /// Read the server URL from the .env.example file.
+  /// Read the server URL from the .env file.
   static String get serverUrl {
     const override = String.fromEnvironment('AI_SERVER_URL');
     return (override.isNotEmpty
@@ -29,7 +29,7 @@ class AiConfig {
   static const defaultDeviceModel = 'httm_yolo11n_ft20.tflite';
 
   /// File name inside assets/models/, chosen with DEVICE_MODEL. Like the rest
-  /// of .env.example it is bundled at build time, so switching models needs a rebuild.
+  /// of .env it is bundled at build time, so switching models needs a rebuild.
   static String get deviceModel {
     const override = String.fromEnvironment('DEVICE_MODEL');
     final value = override.isNotEmpty
